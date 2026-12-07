@@ -1,0 +1,379 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://roadcutco.com/data/open/mountain-passes.schema.json",
+ "title": "Mountain pass seasons in Europe",
+ "type": "object",
+ "required": [
+  "name",
+  "version",
+  "licence",
+  "attribution",
+  "publisher",
+  "records"
+ ],
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string",
+   "format": "date"
+  },
+  "description": {
+   "type": "string"
+  },
+  "licence": {
+   "type": "object"
+  },
+  "attribution": {
+   "type": "string"
+  },
+  "citation": {
+   "type": "string"
+  },
+  "publisher": {
+   "type": "object"
+  },
+  "homepage": {
+   "type": "string",
+   "format": "uri"
+  },
+  "files": {
+   "type": "object"
+  },
+  "elevation_licence": {
+   "type": "object"
+  },
+  "record_count": {
+   "type": "integer"
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "road",
+     "country_code",
+     "country",
+     "elevation_m",
+     "elevation_source",
+     "season_type",
+     "season_description_en",
+     "season_basis",
+     "typical_open",
+     "typical_close",
+     "open_earliest",
+     "open_earliest_year",
+     "open_latest",
+     "open_latest_year",
+     "close_earliest",
+     "close_earliest_year",
+     "close_latest",
+     "close_latest_year",
+     "closed_by_rule_from",
+     "closed_by_rule_to",
+     "night_closure",
+     "source_url",
+     "source_publisher",
+     "live_status_url",
+     "checked",
+     "page_url",
+     "roadcut_route_url",
+     "years"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier (lower-case, ASCII, hyphens). Never reused or renamed."
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the pass or mountain road, in the local language."
+     },
+     "road": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "minLength": 1,
+      "description": "Road number where the operator uses one (e.g. DN7C, Fv63)."
+     },
+     "country_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO 3166-1 alpha-2 country code."
+     },
+     "country": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Country name in English."
+     },
+     "elevation_m": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Summit elevation in metres, from the OpenStreetMap mountain_pass node (ODbL, see elevation_source). Empty where not measured."
+     },
+     "elevation_source": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "minLength": 1,
+      "description": "OpenStreetMap node the elevation comes from, with its licence (© OpenStreetMap contributors, ODbL 1.0)."
+     },
+     "season_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+       "yearly_record",
+       "record_window",
+       "statutory",
+       "average",
+       "operator_text",
+       "year_round"
+      ],
+      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; statutory = closure period fixed in regulation; average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter."
+     },
+     "season_description_en": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The usual season in one English sentence, exactly as printed on roadcutco.com where the site prints one."
+     },
+     "season_basis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the season figures are based on (series, period, regulation)."
+     },
+     "typical_open": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Typical opening day (MM-DD): median of the yearly record, or the operator's average."
+     },
+     "typical_close": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Typical winter closing day (MM-DD): median of the yearly record."
+     },
+     "open_earliest": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Earliest opening on record (MM-DD)."
+     },
+     "open_earliest_year": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Year of open_earliest, where the source gives it."
+     },
+     "open_latest": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Latest opening on record (MM-DD)."
+     },
+     "open_latest_year": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Year of open_latest, where the source gives it."
+     },
+     "close_earliest": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Earliest winter closing on record (MM-DD)."
+     },
+     "close_earliest_year": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Year of close_earliest, where the source gives it."
+     },
+     "close_latest": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Latest winter closing on record (MM-DD). May fall in January of the following year."
+     },
+     "close_latest_year": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Year of close_latest, where the source gives it."
+     },
+     "closed_by_rule_from": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "Start of the closure fixed in regulation (MM-DD), season_type statutory only."
+     },
+     "closed_by_rule_to": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "End of the closure fixed in regulation (MM-DD), season_type statutory only."
+     },
+     "night_closure": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Closed at night even in season. Empty where not known."
+     },
+     "source_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Official page the season was read from (road operator or public authority)."
+     },
+     "source_publisher": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who publishes source_url."
+     },
+     "live_status_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the operator publishes the current status. This dataset is a record, not live status."
+     },
+     "checked": {
+      "type": "string",
+      "format": "date",
+      "description": "Date (YYYY-MM-DD) the source was last read by Roadcut."
+     },
+     "page_url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Roadcut page about this pass (Pass of the Week page, or the winter pass closures table)."
+     },
+     "roadcut_route_url": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "minLength": 1,
+      "description": "Roadcut road trip that drives this pass, if any."
+     },
+     "years": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "year",
+        "opened",
+        "opened_precision",
+        "opened_status",
+        "closed",
+        "note",
+        "opened_source",
+        "closed_source"
+       ],
+       "properties": {
+        "year": {
+         "type": "integer",
+         "description": "Season year."
+        },
+        "opened": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "description": "Opening date (YYYY-MM-DD, or YYYY-MM when only the month is certain). Empty if not recorded."
+        },
+        "opened_precision": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "enum": [
+          "day",
+          "month",
+          null
+         ],
+         "description": "day or month."
+        },
+        "opened_status": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "enum": [
+          "actual",
+          "planned",
+          null
+         ],
+         "description": "actual, or planned where only the operator's plan was confirmed."
+        },
+        "closed": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "format": "date",
+         "description": "Winter closure date (YYYY-MM-DD). Empty if not recorded."
+        },
+        "note": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "description": "The source's own remark, untranslated (e.g. German from the Canton of Uri)."
+        },
+        "opened_source": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "description": "Official page the opening was read from."
+        },
+        "closed_source": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "minLength": 1,
+         "description": "Official page the closure was read from."
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

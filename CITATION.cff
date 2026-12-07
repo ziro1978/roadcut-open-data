@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: Mountain pass seasons in Europe
+message: If you use this dataset, please cite it as below.
+type: dataset
+authors:
+  - name: Roadcut
+    website: https://roadcutco.com
+version: "2026-12-07"
+date-released: "2026-12-07"
+license: CC-BY-4.0
+url: https://roadcutco.com/open-data/
+repository-code: https://github.com/ziro1978/roadcut-open-data
+keywords:
+  - mountain passes
+  - alpine passes
+  - road closures
+  - winter closure
+  - seasonal roads

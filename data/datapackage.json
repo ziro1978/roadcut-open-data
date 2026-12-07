@@ -1,0 +1,433 @@
+{
+ "name": "roadcut-mountain-pass-seasons",
+ "title": "Mountain pass seasons in Europe",
+ "description": "Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes, the operators' earliest and latest dates, regulated closure periods, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked.",
+ "version": "2026-12-07",
+ "created": "2026-12-07",
+ "homepage": "https://roadcutco.com/open-data/",
+ "keywords": [
+  "mountain passes",
+  "alpine passes",
+  "road closures",
+  "winter closure",
+  "seasonal roads",
+  "road opening dates",
+  "Alps",
+  "Norway",
+  "Iceland",
+  "Carpathians",
+  "road trips",
+  "transport"
+ ],
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0 International"
+  }
+ ],
+ "contributors": [
+  {
+   "title": "Roadcut",
+   "path": "https://roadcutco.com",
+   "role": "author"
+  }
+ ],
+ "resources": [
+  {
+   "name": "mountain-passes",
+   "path": "https://roadcutco.com/data/open/mountain-passes.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8-sig",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Stable identifier (lower-case, ASCII, hyphens). Never reused or renamed.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name of the pass or mountain road, in the local language.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "road",
+      "type": "string",
+      "description": "Road number where the operator uses one (e.g. DN7C, Fv63).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "country_code",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "country",
+      "type": "string",
+      "description": "Country name in English.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "elevation_m",
+      "type": "integer",
+      "description": "Summit elevation in metres, from the OpenStreetMap mountain_pass node (ODbL, see elevation_source). Empty where not measured.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "elevation_source",
+      "type": "string",
+      "description": "OpenStreetMap node the elevation comes from, with its licence (© OpenStreetMap contributors, ODbL 1.0).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "season_type",
+      "type": "string",
+      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; statutory = closure period fixed in regulation; average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "yearly_record",
+        "record_window",
+        "statutory",
+        "average",
+        "operator_text",
+        "year_round"
+       ]
+      }
+     },
+     {
+      "name": "season_description_en",
+      "type": "string",
+      "description": "The usual season in one English sentence, exactly as printed on roadcutco.com where the site prints one.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "season_basis",
+      "type": "string",
+      "description": "What the season figures are based on (series, period, regulation).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "typical_open",
+      "type": "string",
+      "description": "Typical opening day (MM-DD): median of the yearly record, or the operator's average.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "typical_close",
+      "type": "string",
+      "description": "Typical winter closing day (MM-DD): median of the yearly record.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "open_earliest",
+      "type": "string",
+      "description": "Earliest opening on record (MM-DD).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "open_earliest_year",
+      "type": "integer",
+      "description": "Year of open_earliest, where the source gives it.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "open_latest",
+      "type": "string",
+      "description": "Latest opening on record (MM-DD).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "open_latest_year",
+      "type": "integer",
+      "description": "Year of open_latest, where the source gives it.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "close_earliest",
+      "type": "string",
+      "description": "Earliest winter closing on record (MM-DD).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "close_earliest_year",
+      "type": "integer",
+      "description": "Year of close_earliest, where the source gives it.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "close_latest",
+      "type": "string",
+      "description": "Latest winter closing on record (MM-DD). May fall in January of the following year.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "close_latest_year",
+      "type": "integer",
+      "description": "Year of close_latest, where the source gives it.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "closed_by_rule_from",
+      "type": "string",
+      "description": "Start of the closure fixed in regulation (MM-DD), season_type statutory only.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "closed_by_rule_to",
+      "type": "string",
+      "description": "End of the closure fixed in regulation (MM-DD), season_type statutory only.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "night_closure",
+      "type": "boolean",
+      "description": "Closed at night even in season. Empty where not known.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Official page the season was read from (road operator or public authority).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "source_publisher",
+      "type": "string",
+      "description": "Who publishes source_url.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "live_status_url",
+      "type": "string",
+      "description": "Where the operator publishes the current status. This dataset is a record, not live status.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "checked",
+      "type": "date",
+      "description": "Date (YYYY-MM-DD) the source was last read by Roadcut.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "page_url",
+      "type": "string",
+      "description": "Roadcut page about this pass (Pass of the Week page, or the winter pass closures table).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "roadcut_route_url",
+      "type": "string",
+      "description": "Roadcut road trip that drives this pass, if any.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "years_recorded",
+      "type": "integer",
+      "description": "Number of years with a dated opening or closing in this dataset (see mountain-pass-seasons.csv).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "latest_year",
+      "type": "integer",
+      "description": "Newest year with a dated opening or closing.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "latest_opened",
+      "type": "string",
+      "description": "Opening in latest_year (YYYY-MM-DD, or YYYY-MM).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "latest_closed",
+      "type": "date",
+      "description": "Winter closure in latest_year.",
+      "constraints": {
+       "required": false
+      }
+     }
+    ],
+    "primaryKey": [
+     "id"
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "mountain-pass-seasons",
+   "path": "https://roadcutco.com/data/open/mountain-pass-seasons.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8-sig",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Pass id (see mountain-passes.csv).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Pass name.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "year",
+      "type": "integer",
+      "description": "Season year.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "opened",
+      "type": "string",
+      "description": "Opening date (YYYY-MM-DD, or YYYY-MM when only the month is certain). Empty if not recorded.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "opened_precision",
+      "type": "string",
+      "description": "day or month.",
+      "constraints": {
+       "required": false,
+       "enum": [
+        "day",
+        "month"
+       ]
+      }
+     },
+     {
+      "name": "opened_status",
+      "type": "string",
+      "description": "actual, or planned where only the operator's plan was confirmed.",
+      "constraints": {
+       "required": false,
+       "enum": [
+        "actual",
+        "planned"
+       ]
+      }
+     },
+     {
+      "name": "closed",
+      "type": "date",
+      "description": "Winter closure date (YYYY-MM-DD). Empty if not recorded.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "The source's own remark, untranslated (e.g. German from the Canton of Uri).",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "opened_source",
+      "type": "string",
+      "description": "Official page the opening was read from.",
+      "constraints": {
+       "required": false
+      }
+     },
+     {
+      "name": "closed_source",
+      "type": "string",
+      "description": "Official page the closure was read from.",
+      "constraints": {
+       "required": false
+      }
+     }
+    ],
+    "primaryKey": [
+     "id",
+     "year"
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "upload_type": "dataset",
+  "title": "Mountain pass seasons in Europe",
+  "description": "<p>Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes (Furka, Susten, Gotthard, Klausen, Oberalp), the operators' earliest and latest dates for Norway's scenic mountain roads, regulated closure periods, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked. Press reports and private websites are not used; what a source does not publish is left empty. Historical record, not live road status.</p><p>Licence CC BY 4.0, credit \"Roadcut (roadcutco.com)\". The elevation column is from OpenStreetMap (&copy; OpenStreetMap contributors, ODbL).</p>",
+  "creators": [{ "name": "Roadcut" }],
+  "license": "cc-by-4.0",
+  "keywords": ["mountain passes", "alpine passes", "road closures", "winter closure", "seasonal roads", "Alps", "Norway", "Iceland", "Carpathians", "transport"],
+  "related_identifiers": [
+    { "identifier": "https://roadcutco.com/open-data/", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "https://www.ur.ch/_doc/462856", "relation": "isDerivedFrom", "scheme": "url" }
+  ]
+}
