@@ -134,12 +134,12 @@
       "enum": [
        "yearly_record",
        "record_window",
-       "statutory",
+       "weather_closure",
        "average",
        "operator_text",
        "year_round"
       ],
-      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; statutory = closure period fixed in regulation; average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter."
+      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; weather_closure = closed every winter, but on no fixed date: the road authority closes the road when the weather requires and announces the reopening each year (no typical dates are given); average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter."
      },
      "season_description_en": {
       "type": "string",
@@ -233,7 +233,7 @@
        "null"
       ],
       "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
-      "description": "Start of the closure fixed in regulation (MM-DD), season_type statutory only."
+      "description": "Start of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09: no pass in the dataset has one (the Romanian rows wrongly carried 20 Oct – 30 Jun until then, see Changes). Kept so the columns stay stable."
      },
      "closed_by_rule_to": {
       "type": [
@@ -241,7 +241,7 @@
        "null"
       ],
       "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
-      "description": "End of the closure fixed in regulation (MM-DD), season_type statutory only."
+      "description": "End of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09, see closed_by_rule_from."
      },
      "night_closure": {
       "type": [

@@ -1,8 +1,8 @@
 # Mountain pass seasons in Europe
 
-Version **2026-12-07** · 23 passes and mountain roads · 144 dated seasons · Austria, France, Iceland, Norway, Romania, Switzerland
+Version **2026-12-09** · 23 passes and mountain roads · 144 dated seasons · Austria, France, Iceland, Norway, Romania, Switzerland
 
-Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes, the operators' earliest and latest dates, regulated closure periods, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked.
+Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes, the operators' earliest and latest dates, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked.
 
 Page: https://roadcutco.com/open-data/
 
@@ -24,7 +24,7 @@ Creative Commons Attribution 4.0 International (https://creativecommons.org/lice
 
 Suggested citation:
 
-> Roadcut (2026). Mountain pass seasons in Europe [Data set], version 2026-12-07. https://roadcutco.com/open-data/. Licence: CC BY 4.0.
+> Roadcut (2026). Mountain pass seasons in Europe [Data set], version 2026-12-09. https://doi.org/10.5281/zenodo.24952356. Licence: CC BY 4.0.
 
 Exception: `elevation_m` comes from OpenStreetMap (© OpenStreetMap contributors, Open Data Commons Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/). Credit OpenStreetMap when you use that column.
 
@@ -49,7 +49,7 @@ The underlying facts were published by these road operators and public authoriti
 | `country` | string | no | Country name in English. |
 | `elevation_m` | integer | yes | Summit elevation in metres, from the OpenStreetMap mountain_pass node (ODbL, see elevation_source). Empty where not measured. |
 | `elevation_source` | string | yes | OpenStreetMap node the elevation comes from, with its licence (© OpenStreetMap contributors, ODbL 1.0). |
-| `season_type` | string (yearly_record, record_window, statutory, average, operator_text, year_round) | no | What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; statutory = closure period fixed in regulation; average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter. |
+| `season_type` | string (yearly_record, record_window, weather_closure, average, operator_text, year_round) | no | What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; weather_closure = closed every winter, but on no fixed date: the road authority closes the road when the weather requires and announces the reopening each year (no typical dates are given); average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter. |
 | `season_description_en` | string | no | The usual season in one English sentence, exactly as printed on roadcutco.com where the site prints one. |
 | `season_basis` | string | no | What the season figures are based on (series, period, regulation). |
 | `typical_open` | month-day | yes | Typical opening day (MM-DD): median of the yearly record, or the operator's average. |
@@ -62,8 +62,8 @@ The underlying facts were published by these road operators and public authoriti
 | `close_earliest_year` | integer | yes | Year of close_earliest, where the source gives it. |
 | `close_latest` | month-day | yes | Latest winter closing on record (MM-DD). May fall in January of the following year. |
 | `close_latest_year` | integer | yes | Year of close_latest, where the source gives it. |
-| `closed_by_rule_from` | month-day | yes | Start of the closure fixed in regulation (MM-DD), season_type statutory only. |
-| `closed_by_rule_to` | month-day | yes | End of the closure fixed in regulation (MM-DD), season_type statutory only. |
+| `closed_by_rule_from` | month-day | yes | Start of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09: no pass in the dataset has one (the Romanian rows wrongly carried 20 Oct – 30 Jun until then, see Changes). Kept so the columns stay stable. |
+| `closed_by_rule_to` | month-day | yes | End of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09, see closed_by_rule_from. |
 | `night_closure` | boolean | yes | Closed at night even in season. Empty where not known. |
 | `source_url` | string | no | Official page the season was read from (road operator or public authority). |
 | `source_publisher` | string | no | Who publishes source_url. |
@@ -103,9 +103,13 @@ The underlying facts were published by these road operators and public authoriti
 
 ## Known limitations
 
-- Romanian closure periods (`statutory`) are taken from the CNAIR rule; since 2023 CNAIR has also closed high sections according to the weather, so actual dates can differ.
+- Romanian roads (`weather_closure`): CNAIR has closed the high sections by the weather, not on a fixed date, since 2023, and announces each reopening; no typical dates are given. Earlier versions of this dataset wrongly listed a regulated closure 20 Oct – 30 Jun (see Changes).
 - `opened_status = planned` marks an opening announced by the operator but not confirmed afterwards.
 - Coverage is limited to the passes on Roadcut's routes; it is not a complete list of European passes.
+
+## Changes
+
+- 2026-12-09: Correction: Transalpina (DN67C) and Transfăgărășan (DN7C) no longer have season_type `statutory` with closed_by_rule_from/to 10-20 and 06-30 ("closed by regulation 20 Oct – 30 Jun"). That has not been true since 2023: the road authority CNAIR closes the high sections when the weather requires (usually from late October) and announces each reopening. They are now season_type `weather_closure`, with no closure dates. The value `statutory` is no longer used; closed_by_rule_from/to are empty in every row.
 
 ## Updates
 

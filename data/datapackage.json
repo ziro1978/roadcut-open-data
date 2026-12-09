@@ -1,9 +1,9 @@
 {
  "name": "roadcut-mountain-pass-seasons",
  "title": "Mountain pass seasons in Europe",
- "description": "Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes, the operators' earliest and latest dates, regulated closure periods, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked.",
- "version": "2026-12-07",
- "created": "2026-12-07",
+ "description": "Opening and winter-closing dates of seasonal mountain passes and mountain roads in Switzerland, Norway, Austria, France, Romania and Iceland: every opening and closing since 2000 for the five Canton of Uri passes, the operators' earliest and latest dates, this year's dates, night closures and live-status links. Every row cites the road operator or public authority it was read from and the date it was checked.",
+ "version": "2026-12-09",
+ "created": "2026-12-09",
  "homepage": "https://roadcutco.com/open-data/",
  "keywords": [
   "mountain passes",
@@ -101,13 +101,13 @@
      {
       "name": "season_type",
       "type": "string",
-      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; statutory = closure period fixed in regulation; average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter.",
+      "description": "What the season fields rest on: yearly_record = dated opening and closing for every year (typical = median); record_window = earliest and latest dates published by the operator, without years; weather_closure = closed every winter, but on no fixed date: the road authority closes the road when the weather requires and announces the reopening each year (no typical dates are given); average = the operator's published average opening; operator_text = the operator's own wording, no dates; year_round = kept open all winter.",
       "constraints": {
        "required": true,
        "enum": [
         "yearly_record",
         "record_window",
-        "statutory",
+        "weather_closure",
         "average",
         "operator_text",
         "year_round"
@@ -213,7 +213,7 @@
      {
       "name": "closed_by_rule_from",
       "type": "string",
-      "description": "Start of the closure fixed in regulation (MM-DD), season_type statutory only.",
+      "description": "Start of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09: no pass in the dataset has one (the Romanian rows wrongly carried 20 Oct – 30 Jun until then, see Changes). Kept so the columns stay stable.",
       "constraints": {
        "required": false
       }
@@ -221,7 +221,7 @@
      {
       "name": "closed_by_rule_to",
       "type": "string",
-      "description": "End of the closure fixed in regulation (MM-DD), season_type statutory only.",
+      "description": "End of a closure period fixed by date in regulation (MM-DD). Empty in every row since version 2026-12-09, see closed_by_rule_from.",
       "constraints": {
        "required": false
       }
